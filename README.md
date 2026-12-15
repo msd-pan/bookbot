@@ -1,53 +1,25 @@
 # BookBot
 
-A CLI tool that analyzes text files, reporting word counts and character frequency statistics.
+A [Boot.dev](https://www.boot.dev/) Python exercise in reading a text file, counting words and sorting character frequencies. It uses only the standard library.
 
-Built as part of the [Boot.dev](https://www.boot.dev) Backend Developer Path.
+## Run
 
-## How to Run
+From the repository root, pass the path to one UTF-8 text file:
 
-```bash
-python3 main.py <path_to_book>
+```sh
+python main.py books/frankenstein.txt
 ```
 
-Example:
+With the bundled copy the output starts with:
 
-```bash
-python3 main.py books/frankenstein.txt
-```
-
-## Sample Output
-
-```
+```text
 ============ BOOKBOT ============
 Analyzing book found at books/frankenstein.txt...
 ----------- Word Count ----------
-Found 77986 total words
+Found 75767 total words
 --------- Character Count -------
-e: 46043
-t: 30365
-a: 26743
-o: 25225
-...
-============= END ===============
 ```
 
-## Project Structure
+[stats.py](stats.py) splits on whitespace to count words. It lowercases the text before counting characters, including spaces, punctuation and line breaks. In this edition the lowercase count for `e` is 44,538. Other editions may include different front matter.
 
-```
-bookbot/
-├── main.py          # Entry point, CLI argument handling, output formatting
-├── stats.py         # Text analysis functions (word count, character frequency, sorting)
-└── books/           # Sample texts for analysis
-    ├── frankenstein.txt
-    ├── mobydick.txt
-    └── prideandprejudice.txt
-```
-
-## What I Learned
-
-- File I/O (`open()`, `.read()`)
-- String manipulation and splitting
-- Dictionary-based character counting
-- Custom sort key functions
-- CLI argument parsing with `sys.argv`
+[main.py](main.py) reads the whole file into memory and prints the report. Try another text from [books](books/) to compare distributions.

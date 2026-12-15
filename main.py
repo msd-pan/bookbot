@@ -3,7 +3,7 @@ from stats import get_num_words, get_num_characters, get_sorted_characters
 
 def get_book_text(path_to_file):
     print(f'Analyzing book found at {path_to_file}...')
-    with open(path_to_file) as f:
+    with open(path_to_file, encoding="utf-8") as f:
         file_contents = f.read()
     return file_contents
 
